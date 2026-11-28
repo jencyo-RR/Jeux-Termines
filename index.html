@@ -31,40 +31,29 @@
         }
 
         header {
-            text-align: center;
-            background: linear-gradient(rgba(14, 14, 16, 0.55), rgba(14, 14, 16, 0.72)), url("banner.jpg") center / cover no-repeat;
-            padding: 30px 20px;
+            width: 100%;
+            aspect-ratio: 800 / 225;
+            background: url("banner.jpg") center / 100% 100% no-repeat;
             border-radius: 14px;
-            margin-bottom: 25px;
+            margin-bottom: 16px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
-        .logo {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #ffffff;
-            margin-bottom: 12px;
-            background-color: #18181b;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 1.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+        .counter-wrapper {
+            text-align: center;
+            margin-bottom: 16px;
         }
 
         .counter {
             display: inline-block;
-            margin-top: 10px;
-            background: rgba(0, 0, 0, 0.55);
-            padding: 5px 14px;
+            background: var(--card-bg);
+            border: 1px solid #2f2f35;
+            border-left: 4px solid var(--accent-orange);
+            padding: 7px 18px;
             border-radius: 20px;
             font-size: 0.95rem;
             font-weight: 600;
+            color: var(--text-main);
         }
 
         .search-box {
@@ -119,11 +108,11 @@
 <body>
 
 <div class="container">
-    <header>
-        <img src="logo.png" alt="Logo de la chaîne" class="logo" onerror="this.style.display='none'">
-        <h1>Jeux Terminés en Live</h1>
-        <div class="counter" id="gameCounter">0 jeux terminés</div>
-    </header>
+    <header></header>
+
+    <div class="counter-wrapper">
+        <div class="counter" id="gameCounter">Calcul en cours...</div>
+    </div>
 
     <input type="text" id="searchInput" class="search-box" placeholder="Rechercher un jeu dans la liste...">
 
@@ -232,7 +221,14 @@
     const counter = document.getElementById('gameCounter');
     const searchInput = document.getElementById('searchInput');
 
-    counter.textContent = `${items.length} entrées dans la liste`;
+    let totalGames = 0;
+    items.forEach(item => {
+        const text = item.textContent.trim();
+        const parts = text.split(',');
+        totalGames += parts.length;
+    });
+
+    counter.textContent = `${totalGames} jeux terminés en live`;
 
     searchInput.addEventListener('input', function() {
         const filter = this.value.toLowerCase();
