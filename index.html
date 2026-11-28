@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeux Terminés en Live</title>
+    <style>
+        :root {
+            --bg-color: #0e0e10;
+            --card-bg: #18181b;
+            --accent-orange: #ff6b00;
+            --accent-red: #d9261c;
+            --text-main: #efeff1;
+            --text-muted: #adadb8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            padding: 30px 20px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 24px rgba(217, 38, 28, 0.35);
+        }
+
+        .logo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            margin-bottom: 12px;
+            background-color: #18181b;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .counter {
+            display: inline-block;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .search-box {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 2px solid #2f2f35;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-orange);
+        }
+
+        .game-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .game-item {
+            background-color: var(--card-bg);
+            padding: 13px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-orange);
+            font-size: 0.95rem;
+            transition: transform 0.15s, background-color 0.15s;
+        }
+
+        .game-item:hover {
+            transform: translateY(-2px);
+            background-color: #222226;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <!-- Remplace logo.png par le nom exact de ton image si différent -->
+        <img src="logo.png" alt="Logo de la chaîne" class="logo" onerror="this.style.display='none'">
+        <h1>Jeux Terminés en Live</h1>
+        <div class="counter" id="gameCounter">0 jeux terminés</div>
+    </header>
+
+    <input type="text" id="searchInput" class="search-box" placeholder="Rechercher un jeu dans la liste...">
+
+    <ul class="game-list" id="gameList">
+        <li class="game-item">007 First Light</li>
+        <li class="game-item">A New Beginning Final Cut</li>
+        <li class="game-item">A.O.T Wings Of Freedom</li>
+        <li class="game-item">A.O.T 2</li>
+        <li class="game-item">Anthem</li>
+        <li class="game-item">Assassin's Creed 1, 2, 3, 4, 5</li>
+        <li class="game-item">Atomic Heart</li>
+        <li class="game-item">Batman Arkham Asylum</li>
+        <li class="game-item">Batman Arkham City</li>
+        <li class="game-item">Batman Arkham Knight</li>
+        <li class="game-item">Batman Origins</li>
+        <li class="game-item">Batman The Telltale Series</li>
+        <li class="game-item">Beyond Two Souls</li>
+        <li class="game-item">Biomutant</li>
+        <li class="game-item">Black Myth: Wukong</li>
+        <li class="game-item">Borderlands 2, 3</li>
+        <li class="game-item">Bright Memory Infinite</li>
+        <li class="game-item">Control</li>
+        <li class="game-item">Crysis 2</li>
+        <li class="game-item">Crysis 3</li>
+        <li class="game-item">Cyberpunk 2077</li>
+        <li class="game-item">Days Gone</li>
+        <li class="game-item">Demon Slayer: Kimetsu no Yaiba 1</li>
+        <li class="game-item">Deus Ex: Human Revolution</li>
+        <li class="game-item">Deus Ex: Mankind Divided</li>
+        <li class="game-item">Devil May Cry 5</li>
+        <li class="game-item">Dishonored 1, 2</li>
+        <li class="game-item">DMC</li>
+        <li class="game-item">Dragon Ball Xenoverse 1, 2</li>
+        <li class="game-item">Dragon Ball Z: Kakarot</li>
+        <li class="game-item">Dying Light 1, 2, 3 + DLC</li>
+        <li class="game-item">Escape Dead Island</li>
+        <li class="game-item">Evoland 1</li>
+        <li class="game-item">F.E.A.R 1, 2, 3</li>
+        <li class="game-item">Fallout 4</li>
+        <li class="game-item">Far Cry 3, 4, 5</li>
+        <li class="game-item">Ghost of Tsushima</li>
+        <li class="game-item">Ghost Recon 1, 2</li>
+        <li class="game-item">God of War</li>
+        <li class="game-item">God of War Ragnarök</li>
+        <li class="game-item">Godfall</li>
+        <li class="game-item">Granblue Fantasy: Relink</li>
+        <li class="game-item">GTA 5</li>
+        <li class="game-item">Halo Infinite</li>
+        <li class="game-item">Hellblade 1, 2</li>
+        <li class="game-item">Immortals Fenyx Rising</li>
+        <li class="game-item">It Takes Two</li>
+        <li class="game-item">Jump Force</li>
+        <li class="game-item">LOTR: War in the North</li>
+        <li class="game-item">Mafia 1, 2</li>
+        <li class="game-item">Malicious Fallen</li>
+        <li class="game-item">Marvel's Spider-Man Remastered</li>
+        <li class="game-item">Marvel's Spider-Man 2</li>
+        <li class="game-item">Mass Effect: Andromeda</li>
+        <li class="game-item">Max Payne 3</li>
+        <li class="game-item">Metal Gear Rising: Revengeance</li>
+        <li class="game-item">Metal Gear Solid: Master Collection</li>
+        <li class="game-item">Metal Gear Solid 2: Sons of Liberty HD</li>
+        <li class="game-item">Metal Gear Solid 3: Snake Eater</li>
+        <li class="game-item">Middle-Earth: Shadow of Mordor</li>
+        <li class="game-item">Middle-Earth: Shadow of War</li>
+        <li class="game-item">Midseye</li>
+        <li class="game-item">Naruto Shippuden: Ultimate Ninja Storm 4</li>
+        <li class="game-item">Naruto to Boruto: Shinobi Striker</li>
+        <li class="game-item">Ninja Gaiden 1, 2, 3</li>
+        <li class="game-item">Oninaki</li>
+        <li class="game-item">Outriders</li>
+        <li class="game-item">Phantom Blade Zero</li>
+        <li class="game-item">Quantum Break</li>
+        <li class="game-item">Remember Me</li>
+        <li class="game-item">Resident Evil 5</li>
+        <li class="game-item">Resident Evil 6</li>
+        <li class="game-item">Serious Sam 3</li>
+        <li class="game-item">Sniper Elite 1, 2, 3, 4</li>
+        <li class="game-item">Sniper Elite: Zombie Army 1, 2</li>
+        <li class="game-item">Star Wars Jedi: Fallen Order</li>
+        <li class="game-item">Star Wars Jedi: Survivor</li>
+        <li class="game-item">Star Wars: The Force Unleashed 2</li>
+        <li class="game-item">Strange Brigade</li>
+        <li class="game-item">Syndicate</li>
+        <li class="game-item">Tales from the Borderlands</li>
+        <li class="game-item">Tales of Arise + DLC</li>
+        <li class="game-item">The Dark Pictures Anthology 2, 3</li>
+        <li class="game-item">The Division 1, 2</li>
+        <li class="game-item">The Forest</li>
+        <li class="game-item">Tiny Tina's Wonderlands</li>
+        <li class="game-item">Tomb Raider 1, 2, 3</li>
+        <li class="game-item">Valheim</li>
+        <li class="game-item">Watch Dogs 1, 2, 3</li>
+        <li class="game-item">Ys VIII: Lacrimosa of DANA</li>
+        <li class="game-item">Ys IX: Monstrum Nox</li>
+        <li class="game-item">Ys X: Nordics</li>
+    </ul>
+
+    <footer>
+        Liste mise à jour régulièrement • Retrouve-moi en live sur Twitch
+    </footer>
+</div>
+
+<script>
+    const items = document.querySelectorAll('.game-item');
+    const counter = document.getElementById('gameCounter');
+    const searchInput = document.getElementById('searchInput');
+
+    counter.textContent = `${items.length} entrées dans la liste`;
+
+    searchInput.addEventListener('input', function() {
+        const filter = this.value.toLowerCase();
+        items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            item.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>
